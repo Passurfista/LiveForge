@@ -1,0 +1,16 @@
+# Despertador do servidor do LiveForge: acessa o Supabase 1x por dia para o plano grátis não pausar o projeto.
+# Vai no repositório "liveforge" do GitHub, na pasta .github/workflows/.
+name: Manter o servidor acordado
+on:
+  schedule:
+    - cron: '17 9 * * *'   # todo dia, 06:17 em Brasília
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Acessar o banco
+        run: |
+          curl -fsS -X POST "https://pkqkrmrmklpwxetsuwdt.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_S_iAqeEMnO18FBKzioG-Fg_LuHwnCIS" \
+            -H "Content-Type: application/json" -d '{}'
